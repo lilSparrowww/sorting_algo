@@ -1,0 +1,68 @@
+# 📌 Custom Sort String (LeetCode 791)
+
+## 🧠 Problem Summary
+Given two strings:
+- `order` → defines custom priority of characters  
+- `s` → string to be sorted  
+
+Rearrange `s` such that:
+- Characters follow the order defined in `order`
+- Characters not in `order` appear at the end (any order)
+
+---
+
+## 💡 Intuition
+This is not a traditional sorting problem.
+
+Instead of comparing characters:
+- Use `order` as a priority guide
+- Use frequency counting to directly place characters
+
+---
+
+## 🚀 Approach
+
+### Step 1: Count Frequency
+```java
+int[] freq = new int[26];
+for (char c : s.toCharArray()) {
+    freq[c - 'a']++;
+}StringBuilder result = new StringBuilder();
+
+for (char c : order.toCharArray()) {
+    while (freq[c - 'a'] > 0) {
+        result.append(c);
+        freq[c - 'a']--;
+    }
+}for (int i = 0; i < 26; i++) {
+    while (freq[i] > 0) {
+        result.append((char)(i + 'a'));
+        freq[i]--;
+    }
+}  class Solution {
+    public String customSortString(String order, String s) {
+        int[] freq = new int[26];
+
+        for (char c : s.toCharArray()) {
+            freq[c - 'a']++;
+        }
+
+        StringBuilder result = new StringBuilder();
+
+        for (char c : order.toCharArray()) {
+            while (freq[c - 'a'] > 0) {
+                result.append(c);
+                freq[c - 'a']--;
+            }
+        }
+
+        for (int i = 0; i < 26; i++) {
+            while (freq[i] > 0) {
+                result.append((char)(i + 'a'));
+                freq[i]--;
+            }
+        }
+
+        return result.toString();
+    }
+}
